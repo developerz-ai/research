@@ -15,6 +15,11 @@ updates:
       uv-minor-and-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    # torch resolves from the pinned download.pytorch.org cu126 index, which lags PyPI; Dependabot
+    # reads PyPI, proposes a version the index lacks, and every update job fails unresolvable.
+    # torch moves by hand, with the index.
+    ignore:
+      - dependency-name: "torch"
   - package-ecosystem: "uv"
     directory: "/projects/001-geometric-reasoning"
     schedule:
@@ -27,3 +32,8 @@ updates:
       uv-minor-and-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    # torch resolves from the pinned download.pytorch.org cu126 index, which lags PyPI; Dependabot
+    # reads PyPI, proposes a version the index lacks, and every update job fails unresolvable.
+    # torch moves by hand, with the index.
+    ignore:
+      - dependency-name: "torch"
