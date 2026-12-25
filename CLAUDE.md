@@ -103,6 +103,10 @@ Portability:
 - Vendor-specific code (flash-attn, Triton, `torch.compile`) is opt-in with a fallback; it won't build on ROCm/Windows.
 - `RESEARCH_DEVICE=cpu|cuda|auto` overrides detection for any run.
 
+## Finding code: ulsp
+
+Ask the `ulsp` MCP server before a grep and read loop: `explore` for where something is and how it works, `relations` for who calls it. Before you change a symbol run `impact`, and fix the cause its callers share. Grep stays right for strings, comments and config.
+
 ## Commands
 ```bash
 # from repo root — the DX entrypoint, no venv needed
